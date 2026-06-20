@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT - Designed by Reem Talaat</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #343541;
+            color: #ececf1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 750px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #444654;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        /* شاشة الترحيب */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .welcome-screen h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+
+        .designer-credit {
+            color: #10a37f;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .welcome-screen p {
+            color: #c5c5d2;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .suggestion-card {
+            background-color: #343541;
+            border: 1px solid #4d4d4f;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .suggestion-card:hover {
+            background-color: #2a2b36;
+            border-color: #777;
+        }
+
+        .suggestion-card strong {
+            display: block;
+            color: #ffffff;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .suggestion-card span {
+            color: #c5c5d2;
+            font-size: 13px;
+        }
+
+        /* صندوق الرسائل */
+        .chat-box {
+            display: none;
+            flex: 1;
+            padding: 10px 0;
+            overflow-y: auto;
+            flex-direction: column;
+        }
+
+        .message-row {
+            display: flex;
+            width: 100%;
+            padding: 22px 20px;
+            box-sizing: border-box;
+        }
+
+        .user-row { background-color: #343541; }
+        .bot-row { background-color: #444654; border-top: 1px solid #3d3e4a; border-bottom: 1px solid #3d3e4a; }
+
+        .avatar {
+            font-size: 22px;
+            margin-right: 18px;
+        }
+
+        .message-text {
+            line-height: 1.6;
+            font-size: 16px;
+            white-space: pre-line;
+            color: #ececf1;
+        }
+
+        /* منطقة الإدخال */
+        .input-area {
+            padding: 20px;
+            background-color: #343541;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 55px 14px 15px;
+            border: 1px solid #303139;
+            border-radius: 8px;
+            background-color: #40414f;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            position: absolute;
+            right: 12px;
+            background-color: #10a37f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { background-color: #1a7f64; }
+
+        .footer-note {
+            font-size: 11px;
+            color: #777;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        
+        <div class="welcome-screen" id="welcomeScreen">
+            <h1>ChatGPT 🔮</h1>
+            <div class="designer-credit">Designed & Programmed by: Reem Talaat ✨</div>
+            <p>How can I help you today? You can ask me ANYTHING!</p>
+            
+            <div class="suggestions-grid">
+                <div class="suggestion-card" onclick="selectSuggestion('Tell me a funny joke')">
+                    <strong>Tell me a joke</strong>
+                    <span>Ask for a random funny joke</span>
+                </div>
+                <div class="suggestion-card" onclick="selectSuggestion('Give me 3 software project ideas')">
+                    <strong>Give me ideas</strong>
+                    <span>Suggest some coding projects</span>
+                </div>
+                <div class="suggestion-card" onclick="selectSuggestion('Write an HTML button code')">
+                    <strong>Write a code</strong>
+                    <span>Get a simple HTML code example</span>
+                </div>
+                <div class="suggestion-card" onclick="selectSuggestion('How can I study effectively?')">
+                    <strong>Study tips</strong>
+                    <span>Tips to organize study time</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="userInput" placeholder="Message ChatGPT..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+            <div class="footer-note">© 2026 Programming & Design by Reem Talaat. All rights reserved.</div>
+        </div>
+    </div>
+
+    <script>
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+
+        function selectSuggestion(text) {
+            userInput.value = text;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+
+        // الاتصال المباشر والآمن بمحرك ذكاء اصطناعي حقيقي مفتوح
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+
+            if (welcomeScreen.style.display !== "none") {
+                welcomeScreen.style.display = "none";
+                chatBox.style.display = "flex";
+            }
+
+            appendMessage('user', text);
+            userInput.value = ""; 
+
+            // إنشاء سطر الانتظار للبوت
+            const loadingRow = appendMessage('bot', "Thinking... ⏳");
+            const textNode = loadingRow.querySelector('.message-text');
+
+            try {
+                // استخدام رابط بث مباشر يستقبل أي سؤال ويرد عليه فوراً بدون تعقيدات وحظر المتصفح
+                const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(text)}`);
+                
+                if (response.ok) {
+                    const replyText = await response.text();
+                    textNode.innerText = replyText; // وضع الرد الحقيقي داخل المحادثة
+                } else {
+                    textNode.innerText = "I received your question, but my AI brain is busy. Please try again in a moment!";
+                }
+            } catch (error) {
+                textNode.innerText = "Error connecting to AI. Please make sure your internet is working!";
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function appendMessage(sender, text) {
+            const row = document.createElement('div');
+            row.className = `message-row ${sender === 'user' ? 'user-row' : 'bot-row'}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.innerText = sender === 'user' ? '👩‍💻' : '🤖';
+
+            const msgText = document.createElement('div');
+            msgText.className = 'message-text';
+            msgText.innerText = text;
+
+            row.appendChild(avatar);
+            row.appendChild(msgText);
+            chatBox.appendChild(row);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            return row;
+        }
+    </script>
+
+</body>
+</html>
